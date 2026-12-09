@@ -1,8 +1,8 @@
 #!/bin/sh
 
 ################################### S&B console VPN access ###################################
-# Establishes a VPN connection via the S&B Palo Alto VPN but only for certain services.      
-# For instance Jira, Confluence and SelfService. All other Internet traffic is routed out of 
+# Establishes a VPN connection via the S&B Palo Alto VPN but only for certain services.
+# For instance Jira, Confluence and SelfService. All other Internet traffic is routed out of
 # the VPN.
 # The basic command is:
 # sudo openconnect --protocol=gp \
@@ -25,8 +25,9 @@ VPN_SUBNET="10.221.129.0/24"
 JIRA="sb-jira.ads.local"
 CONFLUENCE="sb-conflu.ads.local"
 SELF_SERVICE="vpn-selfservice.ads.local"
+INTRANET="de.scheidt-bachmann.intranet"
 #--------------------------------------------------
-# Dependency check: vpn-slice installed? 
+# Dependency check: vpn-slice installed?
 #--------------------------------------------------
 VPN_SLICE_PATH=$(command -v vpn-slice)
 if [ -z "$VPN_SLICE_PATH" ]; then
@@ -35,11 +36,11 @@ if [ -z "$VPN_SLICE_PATH" ]; then
   exit 1
 fi
 #--------------------------------------------------
-# Dependency check: openconnect installed? 
+# Dependency check: openconnect installed?
 #--------------------------------------------------
 if ! command -v openconnect >/dev/null 2>&1; then
   printf "Error: 'openconnect' is not installed.\n"
-  
+
   case "$OSTYPE" in
     darwin*)  # macOS
       printf "Please install it via: brew install openconnect\n" ;;
@@ -53,13 +54,13 @@ if ! command -v openconnect >/dev/null 2>&1; then
       else
         printf "Please install 'openconnect' using your package manager.\n"
       fi ;;
-    *) 
+    *)
       printf "Please install 'openconnect' for your Unix system.\n" ;;
   esac
   exit 1
 fi
 #-------------------------------------------------------
-# VPN User handling: Prompt for user if none configured 
+# VPN User handling: Prompt for user if none configured
 # Recommended: set via ENV variable like
 #              export SB_USER="Rolle.Christian"
 #-------------------------------------------------------
@@ -81,7 +82,7 @@ printf "\n"
 #--------------------------------------------------
 # Build vpn-slice routing config
 #--------------------------------------------------
-VPN_SCRIPT="$VPN_SLICE_PATH $VPN_SUBNET $JIRA $CONFLUENCE $SELF_SERVICE"
+VPN_SCRIPT="$VPN_SLICE_PATH $VPN_SUBNET $JIRA $CONFLUENCE $SELF_SERVICE $INTRANET"
 #--------------------------------------------------
 # Start VPN connection
 #--------------------------------------------------
